@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Withdrawal Success - Proxima Stock Exchange</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: #0A1F44;
+      color: white;
+      padding: 15px 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .container {
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      max-width: 500px;
+    }
+    h2 {
+      color: #2A52BE;
+      margin-bottom: 15px;
+    }
+    .checkmark {
+      font-size: 50px;
+      color: green;
+      margin-bottom: 20px;
+    }
+    .summary {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .summary p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Withdrawal Completed
+</header>
+
+<div class="container">
+  <div class="checkmark">✔</div>
+  <h2>Withdrawal Successful</h2>
+  <p>Your withdrawal request has been submitted successfully.</p>
+  <div class="summary">
+    <p><strong>Full Name:</strong> <span id="name"></span></p>
+    <p><strong>Bank:</strong> <span id="bank"></span></p>
+    <p><strong>Account Number:</strong> <span id="account"></span></p>
+    <p><strong>Country:</strong> <span id="country"></span></p>
+    <p><strong>Amount:</strong> $<span id="amount"></span></p>
+    <p><strong>Immediate Withdrawal:</strong> <span id="immediate"></span></p>
+  </div>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  document.getElementById("name").textContent = urlParams.get("name");
+  document.getElementById("bank").textContent = urlParams.get("bank");
+  document.getElementById("account").textContent = urlParams.get("account");
+  document.getElementById("country").textContent = urlParams.get("country");
+  document.getElementById("amount").textContent = urlParams.get("amount");
+  document.getElementById("immediate").textContent = urlParams.get("immediate");
+</script>
+
+</body>
+</html>
