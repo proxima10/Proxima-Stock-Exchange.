@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Proxima Stock Exchange</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #0A1F44, #2A52BE, #ffffff, #fff8e1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #0A1F44;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #FFD700; }
+    .hamburger { font-size: 24px; cursor: pointer; }
+
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #0A1F44;
+      overflow-x: hidden;
+      transition: 0.5s;
+      padding-top: 60px;
+      z-index: 1001;
+    }
+    .sidebar a { padding: 10px 30px; text-decoration: none; font-size: 20px; color: #FFD700; display: block; transition: 0.3s; }
+    .sidebar a:hover { color: #2A52BE; }
+    .sidebar .closebtn { position: absolute; top: 20px; right: 25px; font-size: 36px; }
+
+    .profile-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 12px;
+      text-align: left;
+    }
+    .profile-container h2 { color: #FFD700; margin-bottom: 20px; }
+    .profile-container p { font-size: 18px; margin: 10px 0; }
+    .currency-select { margin-top: 20px; }
+    select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Proxima Stock Exchange</div>
+  <div class="hamburger" onclick="openNav()">☰</div>
+</header>
+
+<div id="mySidebar" class="sidebar">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="profile.html">Profile</a>
+  <a href="signup.html">Signup</a>
+  <a href="settings.html">Settings</a>
+  <a href="about.html">About</a>
+  <a href="support.html">Support</a>
+</div>
+
+<div class="profile-container">
+  <h2>Your Profile</h2>
+  <p><strong>Full Name:</strong> <span id="fullName">Loading...</span></p>
+  <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+  <p><strong>Phone Number:</strong> <span id="phone">Loading...</span></p>
+
+  <div class="currency-select">
+    <label for="currency">Select Currency:</label>
+    <select id="currency">
+      <option value="USD">USD</option>
+      <option value="ZAR">ZAR</option>
+      <option value="EUR">EUR</option>
+    </select>
+  </div>
+</div>
+
+<script>
+  function openNav() { document.getElementById("mySidebar").style.width = "250px"; }
+  function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+
+  // Load user data
+  const user = JSON.parse(localStorage.getItem("proximaUser"));
+  if (user) {
+    document.getElementById("fullName").textContent = user.fullname;
+    document.getElementById("email").textContent = user.email;
+    document.getElementById("phone").textContent = user.phone;
+  } else {
+    document.getElementById("fullName").textContent = "Not signed up";
+    document.getElementById("email").textContent = "-";
+    document.getElementById("phone").textContent = "-";
+  }
+</script>
+
+</body>
+</html>

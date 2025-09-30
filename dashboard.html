@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Proxima Stock Exchange</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #0A1F44, #2A52BE, #ffffff, #fff8e1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #0A1F44;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #FFD700; }
+    .hamburger { font-size: 24px; cursor: pointer; }
+
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background-color: #0A1F44;
+      overflow-x: hidden;
+      transition: 0.5s;
+      padding-top: 60px;
+      z-index: 1001;
+    }
+    .sidebar a { padding: 10px 30px; text-decoration: none; font-size: 20px; color: #FFD700; display: block; transition: 0.3s; }
+    .sidebar a:hover { color: #2A52BE; }
+    .sidebar .closebtn { position: absolute; top: 20px; right: 25px; font-size: 36px; }
+
+    .dashboard-container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+    .balance-section h2 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #FFD700;
+      margin-bottom: 15px;
+    }
+    .transaction { margin-bottom: 15px; }
+    .transaction input {
+      width: 150px;
+      padding: 8px;
+      margin-right: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .transaction button {
+      padding: 8px 15px;
+      background: #FFD700;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .transaction button:hover { background: #2A52BE; color: white; }
+    .chart-container { margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Proxima Stock Exchange</div>
+  <div class="hamburger" onclick="openNav()">☰</div>
+</header>
+
+<div id="mySidebar" class="sidebar">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="profile.html">Profile</a>
+  <a href="signup.html">Signup</a>
+  <a href="settings.html">Settings</a>
+  <a href="about.html">About</a>
+  <a href="support.html">Support</a>
+</div>
+
+<div class="dashboard-container">
+  <div class="balance-section">
+    <h2>Balance: $<span id="balanceDisplay">0.00</span></h2>
+
+    <div class="transaction">
+      <input type="number" id="depositAmount" placeholder="Deposit Amount" min="0">
+      <button onclick="deposit()">Deposit</button>
+    </div>
+
+    <div class="transaction">
+      <input type="number" id="withdrawAmount" placeholder="Withdraw Amount" min="0">
+      <button onclick="withdraw()">Withdraw</button>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <div id="tradingview_widget" style="height:400px;"></div>
+  </div>
+</div>
+
+<script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+<script>
+  new TradingView.widget({
+    "container_id": "tradingview_widget",
+    "width": "100%",
+    "height": 400,
+    "symbol": "FX_IDC:USDZAR",
+    "interval": "60",
+    "timezone": "Etc/UTC",
+    "theme": "light",
+    "style": "1",
+    "locale": "en",
+    "toolbar_bg": "#f1f3f6",
+    "enable_publishing": false,
+    "hide_top_toolbar": false,
+    "hide_legend": false,
+    "save_image": false
+  });
+
+  function openNav() { document.getElementById("mySidebar").style.width = "250px"; }
+  function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
+
+  let user = JSON.parse(localStorage.getItem("proximaUser")) || { balance: 0.00 };
+  updateBalance();
+
+  function updateBalance() {
+    document.getElementById("balanceDisplay").textContent = parseFloat(user.balance).toFixed(2);
+    localStorage.setItem("proximaUser", JSON.stringify(user));
+  }
+
+  function deposit() {
+    const amount = parseFloat(document.getElementById("depositAmount").value);
+    if (amount > 0) {
+      user.balance = parseFloat(user.balance) + amount;
+      updateBalance();
+      alert(`Successfully deposited $${amount.toFixed(2)}`);
+      document.getElementById("depositAmount").value = '';
+    }
+  }
+
+  function withdraw() {
+    const amount = parseFloat(document.getElementById("withdrawAmount").value);
+    if (amount > 0 && amount <= user.balance) {
+      user.balance = parseFloat(user.balance) - amount;
+      updateBalance();
+      alert(`Successfully withdrew $${amount.toFixed(2)}`);
+      document.getElementById("withdrawAmount").value = '';
+    } else {
+      alert("Insufficient balance or invalid amount.");
+    }
+  }
+</script>
+
+</body>
+</html>
